@@ -215,16 +215,26 @@ em { font-style: italic; }
 
 /* ---------- Chi sono ---------- */
 .chi-sono { display: flex; flex-wrap: wrap; gap: clamp(40px, 6vw, 72px); align-items: center; }
-.chi-sono__foto { flex: 1 1 380px; min-width: 0; max-width: 500px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 0 0 999px 999px; background: var(--beige); }
+.ritratto { position: relative; flex: 1 1 360px; min-width: 0; max-width: 460px; margin: 14px auto 40px; padding: 0 28px 28px 0; }
+.ritratto__fondo { position: absolute; left: 28px; top: 28px; right: 0; bottom: 0; background: var(--cipria); border-radius: 999px 999px 0 0; }
+.ritratto__cornice { position: absolute; left: -14px; top: -14px; right: 42px; bottom: 14px; border: 1px solid var(--rosa); border-radius: 999px 999px 0 0; opacity: .55; z-index: 2; pointer-events: none; }
+.ritratto__foto { position: relative; z-index: 1; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 18%; border-radius: 999px 999px 0 0; background: var(--beige); }
+.ritratto__firma { position: absolute; z-index: 3; right: 0; bottom: -46px; font-family: 'Pinyon Script', cursive; font-size: clamp(44px, 5vw, 60px); line-height: 1; color: var(--rosa); }
 .chi-sono__testo { flex: 1 1 420px; min-width: 0; }
 .chi-sono__testo .titolo { margin-bottom: 28px; }
 .chi-sono__testo .testo:last-of-type { margin-bottom: 36px; }
 
 /* ---------- Su misura ---------- */
 .passi { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px; margin: 0; padding: 0; list-style: none; }
-.passo { background: var(--carta); border: 1px solid var(--linea); padding: 40px 32px; }
-.passo__numero { font-size: 40px; font-weight: 300; color: var(--rosa); line-height: 1; }
-.passo h3 { margin: 20px 0 10px; font-weight: 500; font-size: 16px; }
+.passo { position: relative; display: flex; flex-direction: column; background: var(--carta); border-radius: 999px 999px 0 0; padding: 14px; box-shadow: 0 24px 48px -32px rgba(46, 38, 34, .35); }
+.passo::after { content: ''; position: absolute; inset: 7px; border: 1px solid var(--linea); border-radius: 999px 999px 0 0; pointer-events: none; }
+.passo__foto { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 999px 999px 0 0; }
+.passo__corpo { padding: 28px 24px 30px; text-align: center; }
+.passo__fase { display: block; font-size: 10px; font-weight: 500; letter-spacing: .3em; text-transform: uppercase; color: var(--tortora); }
+.passo__titolo { margin: 6px 0 4px; font-family: 'Pinyon Script', cursive; font-weight: 400; font-size: 42px; line-height: 1.2; color: var(--rosa); }
+.ornamento { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 auto 16px; width: 120px; }
+.ornamento::before, .ornamento::after { content: ''; flex: 1; height: 1px; background: var(--linea); }
+.ornamento { background: radial-gradient(circle, var(--rosa) 2.5px, transparent 3px) center / 12px 12px no-repeat; height: 12px; }
 .passo p { margin: 0; color: var(--tortora); }
 
 /* ---------- Instagram ---------- */

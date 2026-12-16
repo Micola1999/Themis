@@ -16,7 +16,7 @@
   <link rel="apple-touch-icon" href="assets/img/logo/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;1,300&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;1,300&family=Pinyon+Script&display=swap">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/borse.js" defer></script>
   <script src="assets/js/main.js" defer></script>
@@ -32,9 +32,10 @@
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
       </button>
       <nav class="nav" aria-label="Principale">
+        <a href="#chi-sono">Chi sono</a>
         <a href="#collezione">Collezione</a>
         <a href="#su-misura">Su misura</a>
-        <a href="#chi-sono">Chi sono</a>
+
       </nav>
       <a class="logo" href="index.html" aria-label="Themis, torna alla home">
         <img src="assets/img/logo/themis-wordmark.png" alt="Themis" width="544" height="126">
@@ -47,10 +48,11 @@
       </div>
     </div>
     <nav class="menu-mobile" id="menu-mobile" data-open="false" aria-label="Menu">
+      <a href="#chi-sono">Chi sono</a>
       <a href="#collezione">Collezione</a>
       <a href="#su-misura">Su misura</a>
-      <a href="#chi-sono">Chi sono</a>
       <a href="#contatti">Contatti</a>
+
     </nav>
   </header>
 
@@ -96,7 +98,7 @@
       <div class="sezione__testa">
         <div>
           <p class="eyebrow">La collezione</p>
-          <h2 class="titolo" id="titolo-collezione">Le borse</h2>
+          <h2 class="titolo" id="titolo-collezione">Borse e costumi</h2>
         </div>
         <p class="muted" id="conteggio" aria-live="polite" style="margin:0"></p>
       </div>
@@ -114,19 +116,26 @@
         <noscript>Per vedere la collezione attiva JavaScript, oppure sfoglia le borse su <a href="https://www.instagram.com/themis.creations/">Instagram</a>.</noscript>
       </div>
       <div class="vuoto" id="nessun-risultato" hidden>
-        <p>Nessuna borsa con questi filtri, per ora.</p>
+        <p>Nessuna creazione con questi filtri, per ora.</p>
         <button class="btn btn--pieno" type="button" id="mostra-tutte">Mostra tutte</button>
       </div>
     </section>
 
     <section class="sezione sezione--sabbia" id="chi-sono" aria-labelledby="titolo-chi-sono">
       <div class="container chi-sono">
-        <img class="chi-sono__foto" src="assets/img/borse/crema-bambu.jpg" alt="Il banco di lavoro: una borsa color crema con manico in bambù tra fili, spilli e forbici" width="480" height="640" loading="lazy">
+        <figure class="ritratto">
+          <span class="ritratto__fondo" aria-hidden="true"></span>
+          <span class="ritratto__cornice" aria-hidden="true"></span>
+          <img class="ritratto__foto" src="assets/img/caterina.jpg" alt="Caterina, creatrice di Themis, con un top all’uncinetto grigio e una borsa verde petrolio" width="824" height="1096" loading="lazy">
+          <figcaption class="ritratto__firma">Caterina</figcaption>
+        </figure>
         <div class="chi-sono__testo">
-          <p class="eyebrow">Chi c’è dietro</p>
-          <h2 class="titolo" id="titolo-chi-sono">Una piccola realtà, <em>nata nel 2020</em></h2>
-          <p class="testo">Themis è un piccolo laboratorio di slow fashion: soprattutto uncinetto, a volte ferri. Ogni borsa è pensata, disegnata e lavorata a mano in Italia.</p>
-          <p class="testo">[Due righe su di te: chi sei, come hai iniziato, cosa ti ispira.]</p>
+          <p class="eyebrow">Chi sono</p>
+          <h2 class="titolo" id="titolo-chi-sono">Ciao, sono <em>Caterina</em></h2>
+          <p class="testo">Themis nasce nel 2020, quando ho iniziato a creare accessori, soprattutto borse, con quello che avevo a disposizione: passamanerie, bordini e borse in juta.</p>
+          <p class="testo">Poi ho scoperto le meraviglie che si possono fare con l’uncinetto e mi ci sono buttata a capofitto: prima le borse, poi i bikini e altri capi e accessori.</p>
+          <p class="testo">È una passione che coltivo piano piano, accanto allo studio e al lavoro. Ci sono periodi pieni di idee e altri più lenti, ma resto sempre disponibile per richieste e informazioni.</p>
+          <p class="testo">Spero di sorprenderti, e di ispirarti, con tante novità.</p>
           <a class="link-sottolineato" href="#contatti">Conosciamoci</a>
         </div>
       </div>
@@ -139,19 +148,31 @@
       </div>
       <ol class="passi">
         <li class="passo">
-          <div class="passo__numero" aria-hidden="true">01</div>
-          <h3>Scrivimi</h3>
-          <p>Raccontami che borsa cerchi, su Instagram o via email.</p>
+          <img class="passo__foto" src="assets/img/borse/crema-bambu.jpg" alt="" loading="lazy" width="480" height="640">
+          <div class="passo__corpo">
+            <span class="passo__fase">Primo passo</span>
+            <h3 class="passo__titolo">Scrivimi</h3>
+            <span class="ornamento" aria-hidden="true"></span>
+            <p>Raccontami che borsa sogni, su Instagram o via email: un’idea, un colore, una foto che ti ispira.</p>
+          </div>
         </li>
         <li class="passo">
-          <div class="passo__numero" aria-hidden="true">02</div>
-          <h3>Scegliamo insieme</h3>
-          <p>Modello, colori del filato, manici e dimensioni.</p>
+          <img class="passo__foto" src="assets/img/borse/secchiello-multicolor.jpg" alt="" loading="lazy" width="361" height="640">
+          <div class="passo__corpo">
+            <span class="passo__fase">Secondo passo</span>
+            <h3 class="passo__titolo">Scegliamo insieme</h3>
+            <span class="ornamento" aria-hidden="true"></span>
+            <p>Modello, colori del filato, manici e dimensioni: la disegniamo su misura per te.</p>
+          </div>
         </li>
         <li class="passo">
-          <div class="passo__numero" aria-hidden="true">03</div>
-          <h3>La realizzo a mano</h3>
-          <p>Ti aggiorno durante il lavoro. Tempi: [X settimane].</p>
+          <img class="passo__foto" src="assets/img/borse/catena-tortora.jpg" alt="" loading="lazy" width="512" height="640">
+          <div class="passo__corpo">
+            <span class="passo__fase">Terzo passo</span>
+            <h3 class="passo__titolo">La realizzo a mano</h3>
+            <span class="ornamento" aria-hidden="true"></span>
+            <p>Punto dopo punto, ti aggiorno durante il lavoro. Tempi: [X settimane].</p>
+          </div>
         </li>
       </ol>
     </section>
@@ -187,10 +208,11 @@
   <footer class="container footer">
     <img src="assets/img/logo/themis-logo.png" alt="Themis, crocheting and more" width="544" height="193" loading="lazy">
     <nav aria-label="Footer">
+      <a href="#chi-sono">Chi sono</a>
       <a href="#collezione">Collezione</a>
       <a href="#su-misura">Su misura</a>
-      <a href="#chi-sono">Chi sono</a>
       <a href="https://www.instagram.com/themis.creations/" target="_blank" rel="noopener">Instagram</a>
+
     </nav>
     <span>© <span data-anno>2026</span> Themis · Made in Italy</span>
   </footer>

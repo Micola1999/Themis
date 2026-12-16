@@ -104,7 +104,7 @@
         return (stato.tipo === 'tutte' || b.tipo === stato.tipo) && (stato.colore === 'tutti' || b.colore === stato.colore);
       });
       griglia.replaceChildren.apply(griglia, visibili.map(card));
-      conteggio.textContent = visibili.length === 1 ? '1 borsa' : visibili.length + ' borse';
+      conteggio.textContent = visibili.length === 1 ? '1 creazione' : visibili.length + ' creazioni';
       vuoto.hidden = visibili.length > 0;
 
       if (dalClick) {
@@ -177,7 +177,7 @@
     ]));
     tag.appendChild(el('a', { class: 'tag', href: 'index.html?tipo=' + borsa.tipo + '#collezione', text: TIPI[borsa.tipo] }));
 
-    var etichette = { materiale: 'Materiale', misure: 'Misure', manico: 'Manico', tempi: 'Tempi di realizzazione', cura: 'Cura' };
+    var etichette = { materiale: 'Materiale', misure: 'Misure', manico: 'Manico', taglia: 'Taglia', tempi: 'Tempi di realizzazione', cura: 'Cura' };
     var dl = document.getElementById('scheda-dettagli');
     Object.keys(etichette).forEach(function (k) {
       if (borsa.dettagli && borsa.dettagli[k]) {
