@@ -165,7 +165,7 @@
     }
 
     // Fascia "su misura" sotto la griglia delle borse
-    var invito = el('a', { class: 'fascia-misura', href: 'su-misura.html#contatti' }, [
+    var invito = el('a', { class: 'fascia-misura', href: 'https://www.instagram.com/themis.creations/', target: '_blank', rel: 'noopener' }, [
       el('span', { class: 'fascia-misura__testo', text: 'La immagini diversa? La realizzo su misura, nei colori che ami.' }),
       el('span', { class: 'fascia-misura__cta', text: 'Scrivimi' })
     ]);
