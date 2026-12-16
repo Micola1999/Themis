@@ -168,7 +168,40 @@ em { font-style: italic; }
 .sezione__testa { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 24px; margin-bottom: 36px; }
 .sezione__testa--centro { display: block; text-align: center; margin-bottom: 56px; }
 
-.filtri { display: flex; flex-direction: column; gap: 18px; padding-block: 24px; border-block: 1px solid var(--linea); margin-bottom: 48px; }
+.filtri { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding-block: 18px; border-block: 1px solid var(--linea); margin-bottom: 48px; }
+.filtri__riga { gap: 6px clamp(18px, 2.4vw, 30px) !important; }
+.filtro { position: relative; padding: 8px 0; background: none; border: 0; font: inherit; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--tortora); white-space: nowrap; cursor: pointer; transition: color .2s; }
+.filtro::after { content: ''; position: absolute; left: 0; right: .14em; bottom: 2px; height: 1px; background: var(--rosa); transform: scaleX(0); transform-origin: left; transition: transform .3s ease; }
+.filtro:hover { color: var(--espresso); }
+.filtro[aria-pressed="true"] { color: var(--espresso); font-weight: 500; }
+.filtro[aria-pressed="true"]::after { transform: scaleX(1); }
+:focus:not(:focus-visible) { outline: none; }
+:focus-visible { outline: 1px solid var(--rosa); outline-offset: 4px; }
+/* Costumi */
+.costumi { background: var(--cipria); background: color-mix(in srgb, var(--cipria) 55%, var(--lino)); }
+.costumi__testa { text-align: center; margin-bottom: clamp(36px, 5vw, 56px); }
+.costumi__testa .titolo { margin-bottom: 0; }
+.costumi__firma { margin: 4px 0 0; font-family: 'Pinyon Script', cursive; font-size: clamp(32px, 3.6vw, 44px); line-height: 1.2; color: var(--rosa); }
+.griglia-costumi { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }
+.costumi__invito { margin: clamp(40px, 5vw, 56px) 0 0; text-align: center; color: var(--terra); }
+.costumi__invito .link-sottolineato { margin-left: 10px; }
+@media (max-width: 900px) { .griglia-costumi { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.filtri__riga[hidden] + .colore { margin-left: 0; }
+.filtri__riga[hidden] + .colore .colore__pannello { left: 0; right: auto; }
+.colore { position: relative; display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.colore__bottone { display: inline-flex; align-items: center; gap: 10px; height: 42px; padding: 0 18px; background: var(--carta); border: 1px solid var(--linea); border-radius: 999px; font: inherit; font-size: 12px; letter-spacing: .08em; color: var(--espresso); cursor: pointer; }
+.colore__bottone:hover, .colore__bottone[aria-expanded="true"] { border-color: var(--espresso); }
+.colore__pallino { display: none; width: 18px; height: 18px; }
+.colore__bottone.is-scelto .colore__pallino { display: block; }
+.colore__togli { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--linea); background: none; color: var(--tortora); cursor: pointer; font-size: 11px; }
+.colore__togli:hover { color: var(--espresso); border-color: var(--espresso); }
+.colore__pannello { position: absolute; z-index: 20; top: calc(100% + 10px); right: 0; width: min(340px, 86vw); display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 14px; background: var(--carta); border: 1px solid var(--linea); border-radius: 16px; box-shadow: 0 24px 48px -24px rgba(46, 38, 34, .35); }
+.colore__opzione { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 0; border-radius: 10px; background: none; font: inherit; font-size: 13px; color: var(--terra); text-align: left; cursor: pointer; }
+.colore__opzione .pallino { width: 20px; height: 20px; }
+.colore__opzione:hover { background: var(--sabbia); }
+.colore__opzione[aria-pressed="true"] { background: var(--cipria); color: var(--espresso); }
+.colore__n { margin-left: auto; color: var(--tortora); font-size: 11px; }
+.colore__n::before { content: "("; } .colore__n::after { content: ")"; }
 .filtri__riga { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; border: 0; margin: 0; padding: 0; min-width: 0; }
 .filtri__etichetta { width: 110px; padding: 0; font-size: 11px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; }
 .chip {
@@ -222,7 +255,13 @@ em { font-style: italic; }
 .ritratto__firma { position: absolute; z-index: 3; right: 0; bottom: -46px; font-family: 'Pinyon Script', cursive; font-size: clamp(44px, 5vw, 60px); line-height: 1; color: var(--rosa); }
 .chi-sono__testo { flex: 1 1 420px; min-width: 0; }
 .chi-sono__testo .titolo { margin-bottom: 28px; }
-.chi-sono__testo .testo:last-of-type { margin-bottom: 36px; }
+.chi-sono__motto { margin: 8px 0 32px; font-family: 'Pinyon Script', cursive; font-size: clamp(28px, 3vw, 36px); line-height: 1.3; color: var(--rosa); }
+.atena { display: flex; flex-wrap: wrap-reverse; align-items: center; justify-content: center; gap: clamp(32px, 6vw, 88px); margin-top: clamp(72px, 9vw, 120px); }
+.atena__testo { flex: 1 1 340px; max-width: 460px; }
+.atena__nome { margin: 4px 0 18px; font-family: 'Pinyon Script', cursive; font-weight: 400; font-size: clamp(52px, 6vw, 72px); line-height: 1; color: var(--rosa); }
+.atena__foto { position: relative; flex: 0 1 380px; margin: 0; }
+.atena__foto::before { content: ''; position: absolute; inset: -14px -14px 14px 14px; border: 1px solid var(--rosa); opacity: .5; border-radius: 999px 999px 0 0; }
+.atena__foto img { position: relative; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 999px 999px 0 0; }
 
 /* ---------- Su misura ---------- */
 .passi { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px; margin: 0; padding: 0; list-style: none; }
@@ -297,3 +336,4 @@ em { font-style: italic; }
 .pagina-404 { min-height: 60vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-block: var(--sezione); }
 .pagina-404 h1 { margin: 0 0 16px; font-weight: 300; font-size: clamp(32px, 5vw, 48px); }
 .pagina-404 p { margin: 0 0 32px; color: var(--tortora); }
+@media (max-width: 600px) { .atena__foto { margin-right: 14px; } }

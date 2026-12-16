@@ -33,7 +33,8 @@
       </button>
       <nav class="nav" aria-label="Principale">
         <a href="#chi-sono">Chi sono</a>
-        <a href="#collezione">Collezione</a>
+        <a href="#borse">Borse</a>
+        <a href="#costumi">Costumi</a>
         <a href="#su-misura">Su misura</a>
 
       </nav>
@@ -49,7 +50,8 @@
     </div>
     <nav class="menu-mobile" id="menu-mobile" data-open="false" aria-label="Menu">
       <a href="#chi-sono">Chi sono</a>
-      <a href="#collezione">Collezione</a>
+      <a href="#borse">Borse</a>
+        <a href="#costumi">Costumi</a>
       <a href="#su-misura">Su misura</a>
       <a href="#contatti">Contatti</a>
 
@@ -62,9 +64,9 @@
       <div class="hero__testo">
         <p class="eyebrow">Slow fashion · Made in Italy · Dal 2020</p>
         <h1>Borse all’uncinetto, fatte a mano <em>un punto alla volta.</em></h1>
-        <p class="hero__lead">Ogni borsa Themis nasce a mano, con filati scelti e tempi lenti. Pezzi unici o realizzati su misura per te.</p>
+        <p class="hero__lead">Ogni creazione Themis nasce dalla passione per l’uncinetto e da tante ore passate con il filo tra le mani. Nessun pezzo è uguale all’altro.</p>
         <div class="hero__bottoni">
-          <a class="btn btn--pieno" href="#collezione">Scopri la collezione</a>
+          <a class="btn btn--pieno" href="#borse">Scopri la collezione</a>
           <a class="btn btn--bordo" href="https://ig.me/m/themis.creations" target="_blank" rel="noopener">Scrivimi su Instagram</a>
         </div>
       </div>
@@ -94,21 +96,25 @@
       </div>
     </section>
 
-    <section class="container sezione" id="collezione" aria-labelledby="titolo-collezione">
+    <section class="container sezione" id="borse" aria-labelledby="titolo-borse">
       <div class="sezione__testa">
         <div>
           <p class="eyebrow">La collezione</p>
-          <h2 class="titolo" id="titolo-collezione">Borse e costumi</h2>
+          <h2 class="titolo" id="titolo-borse">Le borse</h2>
         </div>
         <p class="muted" id="conteggio" aria-live="polite" style="margin:0"></p>
       </div>
 
       <div class="filtri">
-        <div class="filtri__riga" role="group" aria-labelledby="etichetta-tipo" id="filtro-tipo">
-          <span class="filtri__etichetta" id="etichetta-tipo">Tipologia</span>
-        </div>
-        <div class="filtri__riga" role="group" aria-labelledby="etichetta-colore" id="filtro-colore">
-          <span class="filtri__etichetta" id="etichetta-colore">Colore</span>
+        <div class="filtri__riga" role="group" aria-label="Tipologia" id="filtro-tipo"></div>
+        <div class="colore">
+          <button class="colore__bottone" type="button" id="colore-bottone" aria-expanded="false" aria-controls="colore-pannello">
+            <span class="colore__pallino pallino" aria-hidden="true"></span>
+            <span class="colore__testo">Colore</span>
+            <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+          </button>
+          <button class="colore__togli" type="button" id="colore-togli" aria-label="Togli il filtro colore" hidden>✕</button>
+          <div class="colore__pannello" id="colore-pannello" role="group" aria-label="Colori" hidden></div>
         </div>
       </div>
 
@@ -116,8 +122,20 @@
         <noscript>Per vedere la collezione attiva JavaScript, oppure sfoglia le borse su <a href="https://www.instagram.com/themis.creations/">Instagram</a>.</noscript>
       </div>
       <div class="vuoto" id="nessun-risultato" hidden>
-        <p>Nessuna creazione con questi filtri, per ora.</p>
+        <p>Nessuna borsa con questi filtri, per ora.</p>
         <button class="btn btn--pieno" type="button" id="mostra-tutte">Mostra tutte</button>
+      </div>
+    </section>
+
+    <section class="sezione costumi" id="costumi" aria-labelledby="titolo-costumi">
+      <div class="container">
+        <div class="costumi__testa">
+          <p class="eyebrow">Beachwear</p>
+          <h2 class="titolo" id="titolo-costumi">Costumi</h2>
+          <p class="costumi__firma">fatti a mano per l’estate</p>
+        </div>
+        <div class="griglia-costumi" id="griglia-costumi"></div>
+        <p class="costumi__invito">Vuoi il tuo costume su misura, nei colori che ami? <a class="link-sottolineato" href="#contatti">Scrivimi</a></p>
       </div>
     </section>
 
@@ -132,13 +150,24 @@
         <div class="chi-sono__testo">
           <p class="eyebrow">Chi sono</p>
           <h2 class="titolo" id="titolo-chi-sono">Ciao, sono <em>Caterina</em></h2>
-          <p class="testo">Themis nasce nel 2020, quando ho iniziato a creare accessori, soprattutto borse, con quello che avevo a disposizione: passamanerie, bordini e borse in juta.</p>
-          <p class="testo">Poi ho scoperto le meraviglie che si possono fare con l’uncinetto e mi ci sono buttata a capofitto: prima le borse, poi i bikini e altri capi e accessori.</p>
-          <p class="testo">È una passione che coltivo piano piano, accanto allo studio e al lavoro. Ci sono periodi pieni di idee e altri più lenti, ma resto sempre disponibile per richieste e informazioni.</p>
-          <p class="testo">Spero di sorprenderti, e di ispirarti, con tante novità.</p>
+          <p class="testo">Themis nasce nel 2020 da un desiderio semplice: una borsa da spiaggia unica, tutta mia. Avevo tante idee che mi frullavano per la testa, ma sul mercato non trovavo nulla che mi somigliasse.</p>
+          <p class="testo">In famiglia abbiamo sempre avuto a che fare con tessuti e passamanerie, così ho iniziato con quello che avevo a disposizione: bordini, scarti di passamaneria e borse in juta. Ho creato per me, poi per le amiche che si sono fidate di me, e non mi sono più fermata.</p>
+          <p class="testo">Poi ho scoperto le meraviglie che si possono fare con l’uncinetto e mi ci sono buttata a capofitto: prima le borse, poi i bikini e altri capi e accessori. È una passione che coltivo piano piano, accanto allo studio e al lavoro, ma resto sempre disponibile per richieste e informazioni.</p>
+          <p class="chi-sono__motto">Themis è questo: passione, amore, sfide.</p>
           <a class="link-sottolineato" href="#contatti">Conosciamoci</a>
         </div>
       </div>
+        <div class="container atena">
+          <div class="atena__testo">
+            <p class="eyebrow">Dove tutto è iniziato</p>
+            <h3 class="atena__nome">Atena</h3>
+            <p class="testo">La mia prima creazione, il mio primo amore. L’ho cucita a mano con scarti di passamanerie per tendaggi e l’ho chiamata Atena per il bordo greco che fa da protagonista.</p>
+            <p class="testo">Da lei è nato tutto il resto.</p>
+          </div>
+          <figure class="atena__foto">
+            <img src="assets/img/atena.jpg" alt="Atena, la prima borsa Themis: juta con nappine color crema e bordo greco, a bordo piscina" width="800" height="1000" loading="lazy">
+          </figure>
+        </div>
     </section>
 
     <section class="container sezione" id="su-misura" aria-labelledby="titolo-su-misura">
@@ -209,7 +238,8 @@
     <img src="assets/img/logo/themis-logo.png" alt="Themis, crocheting and more" width="544" height="193" loading="lazy">
     <nav aria-label="Footer">
       <a href="#chi-sono">Chi sono</a>
-      <a href="#collezione">Collezione</a>
+      <a href="#borse">Borse</a>
+        <a href="#costumi">Costumi</a>
       <a href="#su-misura">Su misura</a>
       <a href="https://www.instagram.com/themis.creations/" target="_blank" rel="noopener">Instagram</a>
 

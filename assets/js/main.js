@@ -69,50 +69,80 @@
   var griglia = document.getElementById('griglia-borse');
   if (griglia) {
     var params = new URLSearchParams(location.search);
+    var borse = BORSE.filter(function (b) { return b.tipo !== 'costume'; });
+    var costumi = BORSE.filter(function (b) { return b.tipo === 'costume'; });
     var stato = {
-      tipo: TIPI[params.get('tipo')] ? params.get('tipo') : 'tutte',
+      tipo: TIPI[params.get('tipo')] && params.get('tipo') !== 'costume' ? params.get('tipo') : 'tutte',
       colore: COLORI[params.get('colore')] ? params.get('colore') : 'tutti'
     };
     var rigaTipi = document.getElementById('filtro-tipo');
-    var rigaColori = document.getElementById('filtro-colore');
     var conteggio = document.getElementById('conteggio');
     var vuoto = document.getElementById('nessun-risultato');
+    var btnColore = document.getElementById('colore-bottone');
+    var pannello = document.getElementById('colore-pannello');
+    var togliColore = document.getElementById('colore-togli');
 
-    var usati = function (campo) { return BORSE.map(function (b) { return b[campo]; }); };
-    var tipiUsati = usati('tipo');
-    var coloriUsati = usati('colore');
+    // Costumi: vetrina a parte, senza filtri
+    var grigliaCostumi = document.getElementById('griglia-costumi');
+    if (grigliaCostumi) grigliaCostumi.replaceChildren.apply(grigliaCostumi, costumi.map(card));
 
-    function chip(gruppo, valore, etichetta, campione) {
-      var b = el('button', { type: 'button', class: 'chip' + (campione ? ' chip--colore' : ''), 'data-gruppo': gruppo, 'data-valore': valore }, [
-        campione ? el('span', { class: 'pallino', 'aria-hidden': 'true', style: 'background:' + campione }) : null,
-        document.createTextNode(etichetta)
-      ]);
-      b.addEventListener('click', function () { stato[gruppo] = valore; aggiorna(true); });
+    function linkTipo(valore, etichetta) {
+      var b = el('button', { type: 'button', class: 'filtro', 'data-valore': valore, text: etichetta });
+      b.addEventListener('click', function () { stato.tipo = valore; aggiorna(true); });
       return b;
     }
+    rigaTipi.appendChild(linkTipo('tutte', 'Tutte'));
+    Object.keys(TIPI).forEach(function (k) {
+      if (borse.some(function (b) { return b.tipo === k; })) rigaTipi.appendChild(linkTipo(k, TIPI[k]));
+    });
 
-    rigaTipi.appendChild(chip('tipo', 'tutte', 'Tutte'));
-    Object.keys(TIPI).forEach(function (k) { if (tipiUsati.indexOf(k) > -1) rigaTipi.appendChild(chip('tipo', k, TIPI[k])); });
-    rigaColori.appendChild(chip('colore', 'tutti', 'Tutti', 'linear-gradient(135deg, #F7F2EC 50%, #EFD5CE 50%)'));
-    Object.keys(COLORI).forEach(function (k) { if (coloriUsati.indexOf(k) > -1) rigaColori.appendChild(chip('colore', k, COLORI[k].nome, COLORI[k].campione)); });
+    function apri(si) { pannello.hidden = !si; btnColore.setAttribute('aria-expanded', String(si)); }
+    btnColore.addEventListener('click', function () { apri(pannello.hidden); });
+    document.addEventListener('click', function (e) { if (!e.target.closest('.colore')) apri(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pannello.hidden) { apri(false); btnColore.focus(); } });
+    togliColore.addEventListener('click', function () { stato.colore = 'tutti'; aggiorna(true); });
+
+    function costruisciColori() {
+      var base = borse.filter(function (b) { return stato.tipo === 'tutte' || b.tipo === stato.tipo; });
+      if (stato.colore !== 'tutti' && !base.some(function (b) { return b.colore === stato.colore; })) stato.colore = 'tutti';
+      pannello.replaceChildren();
+      Object.keys(COLORI).forEach(function (k) {
+        var n = base.filter(function (b) { return b.colore === k; }).length;
+        if (!n) return;
+        var o = el('button', { type: 'button', class: 'colore__opzione', 'data-valore': k, 'aria-pressed': String(stato.colore === k) }, [
+          el('span', { class: 'pallino', 'aria-hidden': 'true', style: 'background:' + COLORI[k].campione }),
+          el('span', { text: COLORI[k].nome }),
+          el('span', { class: 'colore__n', text: String(n) })
+        ]);
+        o.addEventListener('click', function () { stato.colore = k; apri(false); aggiorna(true); });
+        pannello.appendChild(o);
+      });
+    }
 
     function aggiorna(dalClick) {
-      document.querySelectorAll('.chip[data-gruppo]').forEach(function (c) {
-        c.setAttribute('aria-pressed', String(stato[c.dataset.gruppo] === c.dataset.valore));
+      costruisciColori();
+      rigaTipi.querySelectorAll('.filtro').forEach(function (c) {
+        c.setAttribute('aria-pressed', String(stato.tipo === c.dataset.valore));
       });
-      var visibili = BORSE.filter(function (b) {
-        return (stato.tipo === 'tutte' || b.tipo === stato.tipo) && (stato.colore === 'tutti' || b.colore === stato.colore);
+      var scelto = stato.colore !== 'tutti';
+      btnColore.querySelector('.colore__testo').textContent = scelto ? 'Colore: ' + COLORI[stato.colore].nome : 'Colore';
+      btnColore.querySelector('.colore__pallino').style.background = scelto ? COLORI[stato.colore].campione : '';
+      btnColore.classList.toggle('is-scelto', scelto);
+      togliColore.hidden = !scelto;
+
+      var visibili = borse.filter(function (b) {
+        return (stato.tipo === 'tutte' || b.tipo === stato.tipo) && (!scelto || b.colore === stato.colore);
       });
       griglia.replaceChildren.apply(griglia, visibili.map(card));
-      conteggio.textContent = visibili.length === 1 ? '1 creazione' : visibili.length + ' creazioni';
+      conteggio.textContent = visibili.length === 1 ? '1 pezzo' : visibili.length + ' pezzi';
       vuoto.hidden = visibili.length > 0;
 
       if (dalClick) {
         var q = new URLSearchParams();
         if (stato.tipo !== 'tutte') q.set('tipo', stato.tipo);
-        if (stato.colore !== 'tutti') q.set('colore', stato.colore);
+        if (scelto) q.set('colore', stato.colore);
         var qs = q.toString();
-        history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + '#collezione');
+        history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + '#borse');
       }
     }
 
@@ -120,6 +150,12 @@
       stato.tipo = 'tutte'; stato.colore = 'tutti'; aggiorna(true);
     });
     aggiorna(false);
+
+    // vecchi link (#collezione, ?categoria=costumi)
+    if (location.hash === '#collezione' || params.get('categoria')) {
+      var dest = document.getElementById(params.get('categoria') === 'costumi' || params.get('tipo') === 'costume' ? 'costumi' : 'borse');
+      requestAnimationFrame(function () { dest.scrollIntoView(); });
+    }
   }
 
   /* ---------- Pagina della singola borsa ---------- */
@@ -142,7 +178,12 @@
 
     var briciolaTipo = document.getElementById('briciola-tipo');
     briciolaTipo.textContent = TIPI[borsa.tipo];
-    briciolaTipo.href = 'index.html?tipo=' + borsa.tipo + '#collezione';
+    var eCostume = borsa.tipo === 'costume';
+    var briciolaCat = document.getElementById('briciola-categoria');
+    briciolaCat.textContent = eCostume ? 'Costumi' : 'Borse';
+    briciolaCat.href = 'index.html#' + (eCostume ? 'costumi' : 'borse');
+    briciolaTipo.parentNode.hidden = eCostume;
+    briciolaTipo.href = 'index.html?tipo=' + borsa.tipo + '#borse';
     document.getElementById('briciola-nome').textContent = borsa.nome;
 
     document.getElementById('scheda-tipo').textContent = TIPI[borsa.tipo] + ' · Fatta a mano';
@@ -171,11 +212,11 @@
     }
 
     var tag = document.getElementById('scheda-tag');
-    tag.appendChild(el('a', { class: 'tag', href: 'index.html?colore=' + borsa.colore + '#collezione' }, [
+    tag.appendChild(el('a', { class: 'tag', href: borsa.tipo === 'costume' ? 'index.html#costumi' : 'index.html?colore=' + borsa.colore + '#borse' }, [
       el('span', { class: 'pallino', 'aria-hidden': 'true', style: 'background:' + COLORI[borsa.colore].campione }),
       document.createTextNode(COLORI[borsa.colore].nome)
     ]));
-    tag.appendChild(el('a', { class: 'tag', href: 'index.html?tipo=' + borsa.tipo + '#collezione', text: TIPI[borsa.tipo] }));
+    tag.appendChild(el('a', { class: 'tag', href: borsa.tipo === 'costume' ? 'index.html#costumi' : 'index.html?tipo=' + borsa.tipo + '#borse', text: TIPI[borsa.tipo] }));
 
     var etichette = { materiale: 'Materiale', misure: 'Misure', manico: 'Manico', taglia: 'Taglia', tempi: 'Tempi di realizzazione', cura: 'Cura' };
     var dl = document.getElementById('scheda-dettagli');
@@ -185,7 +226,7 @@
       }
     });
 
-    var altre = BORSE.filter(function (b) { return b.id !== borsa.id; });
+    var altre = BORSE.filter(function (b) { return b.id !== borsa.id && (b.tipo === 'costume') === (borsa.tipo === 'costume'); });
     altre.sort(function (a, b) { return (b.tipo === borsa.tipo) - (a.tipo === borsa.tipo); });
     var correlate = document.getElementById('correlate');
     altre.slice(0, 3).forEach(function (b) { correlate.appendChild(card(b)); });
