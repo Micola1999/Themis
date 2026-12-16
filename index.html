@@ -32,11 +32,15 @@
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
       </button>
       <nav class="nav" aria-label="Principale">
-        <a href="#chi-sono">Chi sono</a>
-        <a href="#borse">Borse</a>
-        <a href="#costumi">Costumi</a>
-        <a href="#su-misura">Su misura</a>
-
+        <div class="nav__tendina">
+          <button class="nav__tendina-btn" type="button" aria-expanded="false" aria-controls="tendina-collezione">Collezione <svg class="nav__freccia" width="9" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button>
+          <div class="nav__tendina-menu" id="tendina-collezione">
+            <a href="#borse">Borse</a>
+            <a href="#costumi">Costumi</a>
+          </div>
+        </div>
+        <a href="chi-sono.html">Chi sono</a>
+        <a href="su-misura.html">Su misura</a>
       </nav>
       <a class="logo" href="index.html" aria-label="Themis, torna alla home">
         <img src="assets/img/logo/themis-wordmark.png" alt="Themis" width="544" height="126">
@@ -45,16 +49,16 @@
         <a class="icona-link" href="https://www.instagram.com/themis.creations/" aria-label="Themis su Instagram" target="_blank" rel="noopener">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>
         </a>
-        <a class="btn-header" href="#contatti">Contatti</a>
+        <a class="btn-header" href="su-misura.html#contatti">Contatti</a>
       </div>
     </div>
     <nav class="menu-mobile" id="menu-mobile" data-open="false" aria-label="Menu">
-      <a href="#chi-sono">Chi sono</a>
-      <a href="#borse">Borse</a>
-        <a href="#costumi">Costumi</a>
-      <a href="#su-misura">Su misura</a>
-      <a href="#contatti">Contatti</a>
-
+      <span class="menu-mobile__gruppo">Collezione</span>
+      <a class="menu-mobile__sotto" href="#borse">Borse</a>
+      <a class="menu-mobile__sotto" href="#costumi">Costumi</a>
+      <a href="chi-sono.html">Chi sono</a>
+      <a href="su-misura.html">Su misura</a>
+      <a href="su-misura.html#contatti">Contatti</a>
     </nav>
   </header>
 
@@ -97,12 +101,11 @@
     </section>
 
     <section class="container sezione" id="borse" aria-labelledby="titolo-borse">
-      <div class="sezione__testa">
-        <div>
-          <p class="eyebrow">La collezione</p>
-          <h2 class="titolo" id="titolo-borse">Le borse</h2>
-        </div>
-        <p class="muted" id="conteggio" aria-live="polite" style="margin:0"></p>
+      <div class="titolo-collezione">
+        <p class="eyebrow">La collezione</p>
+        <h2 id="titolo-borse"><img class="titolo-collezione__borse" src="assets/img/titoli/borse.svg" alt="Borse" width="579" height="165"></h2>
+        <svg class="titolo-collezione__filo" viewBox="0 0 300 34" aria-hidden="true"><path d="M2 20 C40 34 80 4 122 16 S190 30 214 14 c14-10 2-20-8-10 s6 26 34 20 s36-12 58-8"/></svg>
+        <p class="muted" id="conteggio" aria-live="polite"></p>
       </div>
 
       <div class="filtri">
@@ -127,122 +130,43 @@
       </div>
     </section>
 
-    <section class="sezione costumi" id="costumi" aria-labelledby="titolo-costumi">
-      <div class="container">
-        <div class="costumi__testa">
-          <p class="eyebrow">Beachwear</p>
-          <h2 class="titolo" id="titolo-costumi">Costumi</h2>
-          <p class="costumi__firma">fatti a mano per l’estate</p>
-        </div>
-        <div class="griglia-costumi" id="griglia-costumi"></div>
-        <p class="costumi__invito">Vuoi il tuo costume su misura, nei colori che ami? <a class="link-sottolineato" href="#contatti">Scrivimi</a></p>
+    <section class="container sezione costumi" id="costumi" aria-labelledby="titolo-costumi">
+      <div class="titolo-collezione">
+        <p class="eyebrow">La collezione</p>
+        <h2 id="titolo-costumi"><img class="titolo-collezione__costumi" src="assets/img/titoli/costumi.svg" alt="Costumi" width="516" height="129"></h2>
+        <svg class="titolo-collezione__filo" viewBox="0 0 300 34" aria-hidden="true"><path d="M2 20 C40 34 80 4 122 16 S190 30 214 14 c14-10 2-20-8-10 s6 26 34 20 s36-12 58-8"/></svg>
+        <p class="muted" id="conteggio-costumi"></p>
       </div>
+      <div class="griglia-borse griglia-costumi" id="griglia-costumi"></div>
+      <p class="costumi__invito">Vuoi il tuo costume su misura, nei colori che ami? <a class="link-sottolineato" href="su-misura.html#contatti">Scrivimi</a></p>
     </section>
 
-    <section class="sezione sezione--sabbia" id="chi-sono" aria-labelledby="titolo-chi-sono">
-      <div class="container chi-sono">
-        <figure class="ritratto">
-          <span class="ritratto__fondo" aria-hidden="true"></span>
-          <span class="ritratto__cornice" aria-hidden="true"></span>
-          <img class="ritratto__foto" src="assets/img/caterina.jpg" alt="Caterina, creatrice di Themis, con un top all’uncinetto grigio e una borsa verde petrolio" width="824" height="1096" loading="lazy">
-          <figcaption class="ritratto__firma">Caterina</figcaption>
-        </figure>
-        <div class="chi-sono__testo">
-          <p class="eyebrow">Chi sono</p>
-          <h2 class="titolo" id="titolo-chi-sono">Ciao, sono <em>Caterina</em></h2>
-          <p class="testo">Themis nasce nel 2020 da un desiderio semplice: una borsa da spiaggia unica, tutta mia. Avevo tante idee che mi frullavano per la testa, ma sul mercato non trovavo nulla che mi somigliasse.</p>
-          <p class="testo">In famiglia abbiamo sempre avuto a che fare con tessuti e passamanerie, così ho iniziato con quello che avevo a disposizione: bordini, scarti di passamaneria e borse in juta. Ho creato per me, poi per le amiche che si sono fidate di me, e non mi sono più fermata.</p>
-          <p class="testo">Poi ho scoperto le meraviglie che si possono fare con l’uncinetto e mi ci sono buttata a capofitto: prima le borse, poi i bikini e altri capi e accessori. È una passione che coltivo piano piano, accanto allo studio e al lavoro, ma resto sempre disponibile per richieste e informazioni.</p>
-          <p class="chi-sono__motto">Themis è questo: passione, amore, sfide.</p>
-          <a class="link-sottolineato" href="#contatti">Conosciamoci</a>
-        </div>
-      </div>
-        <div class="container atena">
-          <div class="atena__testo">
-            <p class="eyebrow">Dove tutto è iniziato</p>
-            <h3 class="atena__nome">Atena</h3>
-            <p class="testo">La mia prima creazione, il mio primo amore. L’ho cucita a mano con scarti di passamanerie per tendaggi e l’ho chiamata Atena per il bordo greco che fa da protagonista.</p>
-            <p class="testo">Da lei è nato tutto il resto.</p>
-          </div>
-          <figure class="atena__foto">
-            <img src="assets/img/atena.jpg" alt="Atena, la prima borsa Themis: juta con nappine color crema e bordo greco, a bordo piscina" width="800" height="1000" loading="lazy">
-          </figure>
-        </div>
+
+
+    <section class="container sezione seguimi" aria-labelledby="titolo-instagram">
+      <a class="seguimi__card" href="https://www.instagram.com/themis.creations/" target="_blank" rel="noopener">
+        <span class="seguimi__icona" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>
+        </span>
+        <span class="eyebrow">Seguimi su Instagram</span>
+        <h2 class="seguimi__titolo" id="titolo-instagram">@themis.creations</h2>
+        <span class="ornamento" aria-hidden="true"></span>
+        <p class="seguimi__testo">Novità, dietro le quinte e pezzi appena finiti, direttamente dal mio laboratorio.</p>
+        <span class="seguimi__cta">Seguimi</span>
+      </a>
     </section>
 
-    <section class="container sezione" id="su-misura" aria-labelledby="titolo-su-misura">
-      <div class="sezione__testa sezione__testa--centro">
-        <p class="eyebrow">Su misura</p>
-        <h2 class="titolo" id="titolo-su-misura">La tua borsa, come la immagini</h2>
-      </div>
-      <ol class="passi">
-        <li class="passo">
-          <img class="passo__foto" src="assets/img/borse/crema-bambu.jpg" alt="" loading="lazy" width="480" height="640">
-          <div class="passo__corpo">
-            <span class="passo__fase">Primo passo</span>
-            <h3 class="passo__titolo">Scrivimi</h3>
-            <span class="ornamento" aria-hidden="true"></span>
-            <p>Raccontami che borsa sogni, su Instagram o via email: un’idea, un colore, una foto che ti ispira.</p>
-          </div>
-        </li>
-        <li class="passo">
-          <img class="passo__foto" src="assets/img/borse/secchiello-multicolor.jpg" alt="" loading="lazy" width="361" height="640">
-          <div class="passo__corpo">
-            <span class="passo__fase">Secondo passo</span>
-            <h3 class="passo__titolo">Scegliamo insieme</h3>
-            <span class="ornamento" aria-hidden="true"></span>
-            <p>Modello, colori del filato, manici e dimensioni: la disegniamo su misura per te.</p>
-          </div>
-        </li>
-        <li class="passo">
-          <img class="passo__foto" src="assets/img/borse/catena-tortora.jpg" alt="" loading="lazy" width="512" height="640">
-          <div class="passo__corpo">
-            <span class="passo__fase">Terzo passo</span>
-            <h3 class="passo__titolo">La realizzo a mano</h3>
-            <span class="ornamento" aria-hidden="true"></span>
-            <p>Punto dopo punto, ti aggiorno durante il lavoro. Tempi: [X settimane].</p>
-          </div>
-        </li>
-      </ol>
-    </section>
-
-    <section class="container instagram" aria-labelledby="titolo-instagram" style="padding-bottom: var(--sezione)">
-      <div class="instagram__testa">
-        <h2 id="titolo-instagram">Seguimi su Instagram</h2>
-        <a class="instagram__handle" href="https://www.instagram.com/themis.creations/" target="_blank" rel="noopener">@themis.creations</a>
-      </div>
-      <div class="instagram__griglia">
-        <a href="https://www.instagram.com/themis.creations/" target="_blank" rel="noopener"><img src="assets/img/borse/shopper-fucsia.jpg" alt="Shopper fucsia all’uncinetto" loading="lazy" width="512" height="640"></a>
-        <a href="https://www.instagram.com/themis.creations/" target="_blank" rel="noopener"><img src="assets/img/borse/mini-blu.jpg" alt="Mini borsa blu" loading="lazy" width="512" height="640"></a>
-        <a href="https://www.instagram.com/themis.creations/" target="_blank" rel="noopener"><img src="assets/img/borse/secchiello-multicolor.jpg" alt="Secchiello multicolor" loading="lazy" width="361" height="640"></a>
-        <a href="https://www.instagram.com/themis.creations/" target="_blank" rel="noopener"><img src="assets/img/lookbook/bikini-rosso.jpg" alt="Bikini all’uncinetto rosso e arancio" loading="lazy" width="640" height="482"></a>
-        <a href="https://www.instagram.com/themis.creations/" target="_blank" rel="noopener"><img src="assets/img/borse/frange-marrone.jpg" alt="Borsa con frange marrone" loading="lazy" width="480" height="640"></a>
-        <a href="https://www.instagram.com/themis.creations/" target="_blank" rel="noopener"><img src="assets/img/borse/crema-bambu.jpg" alt="Borsa con manico in bambù" loading="lazy" width="480" height="640"></a>
-      </div>
-    </section>
-
-    <section class="contatti" id="contatti" aria-labelledby="titolo-contatti">
-      <div class="contatti__inner">
-        <h2 id="titolo-contatti">Hai in mente una borsa? <em>Scrivimi.</em></h2>
-        <p>Rispondo a ogni messaggio, per informazioni, disponibilità e ordini su misura.</p>
-        <div class="contatti__bottoni">
-          <a class="btn btn--pieno" href="https://ig.me/m/themis.creations" target="_blank" rel="noopener">Messaggio su Instagram</a>
-          <a class="btn btn--bordo" data-email href="#">Scrivimi una email</a>
-        </div>
-      </div>
-    </section>
 
   </main>
 
   <footer class="container footer">
     <img src="assets/img/logo/themis-logo.png" alt="Themis, crocheting and more" width="544" height="193" loading="lazy">
     <nav aria-label="Footer">
-      <a href="#chi-sono">Chi sono</a>
       <a href="#borse">Borse</a>
-        <a href="#costumi">Costumi</a>
-      <a href="#su-misura">Su misura</a>
+      <a href="#costumi">Costumi</a>
+      <a href="chi-sono.html">Chi sono</a>
+      <a href="su-misura.html">Su misura</a>
       <a href="https://www.instagram.com/themis.creations/" target="_blank" rel="noopener">Instagram</a>
-
     </nav>
     <span>© <span data-anno>2026</span> Themis · Made in Italy</span>
   </footer>

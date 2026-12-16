@@ -104,7 +104,20 @@ em { font-style: italic; }
   padding-block: 18px;
 }
 .nav { display: flex; gap: 28px; font-size: 12px; font-weight: 400; letter-spacing: .16em; text-transform: uppercase; }
-.nav a[aria-current="page"] { color: var(--rosa); }
+.nav { align-items: center; }
+.nav a[aria-current="page"], .nav__tendina-btn[data-attivo] { color: var(--rosa); }
+.nav__tendina { position: relative; }
+.nav__tendina-btn { display: inline-flex; align-items: center; gap: 8px; padding: 0; background: none; border: 0; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; cursor: pointer; }
+.nav__freccia { transition: transform .25s ease; }
+.nav__tendina-menu { position: absolute; top: 100%; left: -22px; padding-top: 18px; display: flex; flex-direction: column; min-width: 190px; opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity .2s ease, transform .2s ease, visibility .2s; }
+.nav__tendina-menu::before { content: ''; position: absolute; inset: 18px 0 0; background: var(--carta); border: 1px solid var(--linea); border-radius: 14px; box-shadow: 0 24px 48px -24px rgba(46, 38, 34, .35); }
+.nav__tendina-menu a { position: relative; padding: 14px 22px; }
+.nav__tendina-menu a:first-child { margin-top: 8px; }
+.nav__tendina-menu a:last-child { margin-bottom: 8px; }
+.nav__tendina-menu a:hover { color: var(--rosa); }
+.nav__tendina:hover .nav__tendina-menu, .nav__tendina:focus-within .nav__tendina-menu, .nav__tendina-btn[aria-expanded="true"] + .nav__tendina-menu { opacity: 1; visibility: visible; transform: none; }
+.nav__tendina:hover .nav__freccia, .nav__tendina-btn[aria-expanded="true"] .nav__freccia { transform: rotate(180deg); }
+.pagina-intro { padding-top: clamp(48px, 7vw, 88px); }
 .logo img { height: 38px; width: auto; }
 .header__azioni { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
 .icona-link { display: inline-flex; padding: 12px; border-radius: 50%; }
@@ -133,6 +146,9 @@ em { font-style: italic; }
     border-bottom: 1px solid var(--linea);
   }
   .menu-mobile a:last-child { border-bottom: 0; }
+  .menu-mobile__gruppo { padding: 14px 0 4px; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--rosa); }
+  .menu-mobile a.menu-mobile__sotto { padding-left: 18px; }
+  .menu-mobile a[aria-current="page"] { color: var(--rosa); }
 }
 
 /* ---------- Hero ---------- */
@@ -178,14 +194,12 @@ em { font-style: italic; }
 :focus:not(:focus-visible) { outline: none; }
 :focus-visible { outline: 1px solid var(--rosa); outline-offset: 4px; }
 /* Costumi */
-.costumi { background: var(--cipria); background: color-mix(in srgb, var(--cipria) 55%, var(--lino)); }
-.costumi__testa { text-align: center; margin-bottom: clamp(36px, 5vw, 56px); }
-.costumi__testa .titolo { margin-bottom: 0; }
-.costumi__firma { margin: 4px 0 0; font-family: 'Pinyon Script', cursive; font-size: clamp(32px, 3.6vw, 44px); line-height: 1.2; color: var(--rosa); }
-.griglia-costumi { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }
-.costumi__invito { margin: clamp(40px, 5vw, 56px) 0 0; text-align: center; color: var(--terra); }
+#borse { padding-bottom: clamp(56px, 7vw, 88px); }
+.costumi { padding-top: clamp(56px, 7vw, 88px); border-top: 1px solid var(--linea); }
+.griglia-borse.griglia-costumi { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px 24px; }
+.costumi__invito { margin: clamp(40px, 5vw, 56px) 0 0; padding-top: 28px; border-top: 1px solid var(--linea); text-align: center; color: var(--terra); }
 .costumi__invito .link-sottolineato { margin-left: 10px; }
-@media (max-width: 900px) { .griglia-costumi { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .griglia-borse.griglia-costumi { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 14px; } }
 .filtri__riga[hidden] + .colore { margin-left: 0; }
 .filtri__riga[hidden] + .colore .colore__pannello { left: 0; right: auto; }
 .colore { position: relative; display: flex; align-items: center; gap: 6px; margin-left: auto; }
@@ -277,14 +291,16 @@ em { font-style: italic; }
 .passo p { margin: 0; color: var(--tortora); }
 
 /* ---------- Instagram ---------- */
-.instagram__testa { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 28px; }
-.instagram__testa h2 { margin: 0; font-weight: 300; font-size: clamp(26px, 3vw, 32px); }
-.instagram__handle { font-size: 14px; font-weight: 500; color: var(--rosa); }
-.instagram__griglia { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
-.instagram__griglia a { display: block; overflow: hidden; aspect-ratio: 1; background: var(--beige); }
-.instagram__griglia img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease, opacity .3s; }
-.instagram__griglia a:hover img { transform: scale(1.05); opacity: .9; }
-@media (max-width: 900px) { .instagram__griglia { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } }
+.seguimi { display: flex; justify-content: center; }
+.seguimi__card { position: relative; display: flex; flex-direction: column; align-items: center; width: min(560px, 100%); padding: clamp(56px, 7vw, 80px) clamp(28px, 5vw, 64px) clamp(44px, 6vw, 64px); text-align: center; background: var(--carta); border-radius: 999px 999px 0 0; box-shadow: 0 30px 60px -40px rgba(46, 38, 34, .4); transition: transform .4s ease, box-shadow .4s ease; }
+.seguimi__card::before { content: ''; position: absolute; inset: 10px; border: 1px solid var(--linea); border-radius: 999px 999px 0 0; pointer-events: none; }
+.seguimi__card::after { content: ''; position: absolute; inset: -14px 14px 14px -14px; border: 1px solid var(--rosa); opacity: .35; border-radius: 999px 999px 0 0; pointer-events: none; z-index: -1; }
+.seguimi__card:hover { transform: translateY(-4px); box-shadow: 0 40px 70px -40px rgba(46, 38, 34, .5); }
+.seguimi__icona { display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; margin-bottom: 22px; border: 1px solid var(--rosa); border-radius: 50%; color: var(--rosa); }
+.seguimi__titolo { margin: 10px 0 14px; font-family: 'Pinyon Script', cursive; font-weight: 400; font-size: clamp(40px, 5vw, 56px); line-height: 1.15; color: var(--rosa); }
+.seguimi__testo { max-width: 360px; margin: 0 0 30px; color: var(--tortora); }
+.seguimi__cta { display: inline-block; padding: 14px 34px; border: 1px solid var(--espresso); border-radius: 999px; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--espresso); transition: background .25s, color .25s; }
+.seguimi__card:hover .seguimi__cta { background: var(--espresso); color: var(--lino); }
 
 /* ---------- Contatti ---------- */
 .contatti { background: var(--cipria); }
@@ -337,3 +353,60 @@ em { font-style: italic; }
 .pagina-404 h1 { margin: 0 0 16px; font-weight: 300; font-size: clamp(32px, 5vw, 48px); }
 .pagina-404 p { margin: 0 0 32px; color: var(--tortora); }
 @media (max-width: 600px) { .atena__foto { margin-right: 14px; } }
+
+/* Ritmo verticale della home: meno vuoti tra le sezioni */
+.costumi { padding-bottom: clamp(40px, 5vw, 64px); }
+.costumi__invito { margin-top: clamp(32px, 4vw, 44px); padding-top: 24px; }
+.seguimi { padding-top: clamp(24px, 3vw, 40px); padding-bottom: clamp(56px, 7vw, 88px); }
+
+/* Titoli Borse e Costumi: lettering con riccioli e filo, grandi come il logo */
+.titolo-collezione { display: grid; grid-template-columns: 1fr auto; align-items: end; column-gap: 24px; margin-bottom: 28px; }
+.titolo-collezione > * { grid-column: 1; justify-self: start; }
+.titolo-collezione .eyebrow { margin-bottom: 10px; }
+.titolo-collezione h2 { margin: 0; }
+.titolo-collezione img { height: auto; }
+.titolo-collezione__borse { width: 150px; }
+.titolo-collezione__costumi { width: 204px; }
+.titolo-collezione__filo { width: 110px; margin-top: 4px; fill: none; stroke: var(--rosa); stroke-width: 2; stroke-linecap: round; }
+.titolo-collezione .muted { grid-column: 2; grid-row: 2 / 4; justify-self: end; margin: 0; font-size: 13px; }
+@media (max-width: 600px) { .titolo-collezione__borse { width: 124px; } .titolo-collezione__costumi { width: 170px; } .titolo-collezione__filo { width: 92px; } }
+
+/* ---------- Proporzioni: un solo ritmo (8 / 24 / 32 / 72px) e una sola griglia ---------- */
+:root { --sezione: clamp(48px, 5.5vw, 80px); }
+.hero { padding-block: clamp(32px, 4.5vw, 64px); }
+#borse, .costumi, .seguimi { padding-block: var(--sezione); }
+#borse { padding-bottom: calc(var(--sezione) - 8px); }
+.seguimi { padding-top: 16px; }
+
+.titolo-collezione { margin-bottom: 24px; }
+.titolo-collezione .eyebrow { margin-bottom: 14px; }
+.titolo-collezione__borse { width: 184px; }
+.titolo-collezione__costumi { width: 250px; }
+.titolo-collezione__filo { width: 132px; margin-top: 8px; }
+.filtri { padding-block: 14px; margin-bottom: 32px; }
+.costumi .titolo-collezione { padding-bottom: 24px; border-bottom: 1px solid var(--linea); margin-bottom: 32px; }
+
+.griglia-borse, .griglia-borse.griglia-costumi { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px; }
+.costumi__invito { margin-top: 40px; }
+
+.seguimi__card { width: min(440px, 100%); padding: 48px 40px 44px; }
+.seguimi__icona { width: 52px; height: 52px; margin-bottom: 16px; }
+.seguimi__titolo { font-size: clamp(36px, 3.6vw, 46px); }
+.seguimi__testo { margin-bottom: 24px; }
+
+@media (max-width: 1100px) { .griglia-borse, .griglia-borse.griglia-costumi { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 800px) { .griglia-borse, .griglia-borse.griglia-costumi { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 14px; } }
+@media (max-width: 600px) {
+  .titolo-collezione__borse { width: 148px; }
+  .titolo-collezione__costumi { width: 202px; }
+  .titolo-collezione__filo { width: 108px; }
+  .filtri { gap: 8px; }
+  .seguimi__card { padding: 44px 28px 36px; }
+}
+
+/* Riquadro su misura in fondo alle borse */
+.invito-misura { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px 16px; text-align: center; background: var(--carta); border: 1px solid var(--linea); transition: border-color .25s; }
+.invito-misura:hover { border-color: var(--rosa); }
+.invito-misura__titolo { font-family: 'Pinyon Script', cursive; font-size: clamp(30px, 3vw, 42px); line-height: 1.15; color: var(--rosa); }
+.invito-misura__testo { max-width: 280px; font-size: 14px; color: var(--tortora); }
+.invito-misura__cta { padding-bottom: 4px; border-bottom: 1px solid var(--espresso); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; }

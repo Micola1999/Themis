@@ -22,6 +22,17 @@
   function urlBorsa(b) { return 'borsa.html?b=' + encodeURIComponent(b.id); }
 
   /* ---------- Menu mobile ---------- */
+  var tendinaBtn = document.querySelector('.nav__tendina-btn');
+  if (tendinaBtn) {
+    var chiudiTendina = function () { tendinaBtn.setAttribute('aria-expanded', 'false'); };
+    tendinaBtn.addEventListener('click', function () {
+      tendinaBtn.setAttribute('aria-expanded', String(tendinaBtn.getAttribute('aria-expanded') !== 'true'));
+    });
+    document.addEventListener('click', function (e) { if (!e.target.closest('.nav__tendina')) chiudiTendina(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') chiudiTendina(); });
+    document.querySelectorAll('.nav__tendina-menu a').forEach(function (a) { a.addEventListener('click', chiudiTendina); });
+  }
+
   var toggle = document.querySelector('.menu-toggle');
   var menu = document.getElementById('menu-mobile');
   if (toggle && menu) {
@@ -84,7 +95,11 @@
 
     // Costumi: vetrina a parte, senza filtri
     var grigliaCostumi = document.getElementById('griglia-costumi');
-    if (grigliaCostumi) grigliaCostumi.replaceChildren.apply(grigliaCostumi, costumi.map(card));
+    if (grigliaCostumi) {
+      grigliaCostumi.replaceChildren.apply(grigliaCostumi, costumi.map(card));
+      var nCostumi = document.getElementById('conteggio-costumi');
+      if (nCostumi) nCostumi.textContent = costumi.length === 1 ? '1 pezzo' : costumi.length + ' pezzi';
+    }
 
     function linkTipo(valore, etichetta) {
       var b = el('button', { type: 'button', class: 'filtro', 'data-valore': valore, text: etichetta });
@@ -119,6 +134,21 @@
       });
     }
 
+    // Riquadro "su misura": riempie le celle libere dell'ultima riga
+    var invito = el('a', { class: 'invito-misura', href: 'su-misura.html' }, [
+      el('span', { class: 'invito-misura__titolo', text: 'La immagini diversa?' }),
+      el('span', { class: 'invito-misura__testo', text: 'La realizzo su misura, nei colori che ami.' }),
+      el('span', { class: 'invito-misura__cta', text: 'Scrivimi' })
+    ]);
+    function sistemaInvito() {
+      if (!invito.parentNode) return;
+      var colonne = getComputedStyle(griglia).gridTemplateColumns.split(' ').length;
+      var resto = (griglia.children.length - 1) % colonne;
+      invito.hidden = resto === 0;
+      invito.style.gridColumn = 'span ' + (colonne - resto || 1);
+    }
+    window.addEventListener('resize', sistemaInvito);
+
     function aggiorna(dalClick) {
       costruisciColori();
       rigaTipi.querySelectorAll('.filtro').forEach(function (c) {
@@ -134,6 +164,8 @@
         return (stato.tipo === 'tutte' || b.tipo === stato.tipo) && (!scelto || b.colore === stato.colore);
       });
       griglia.replaceChildren.apply(griglia, visibili.map(card));
+      if (visibili.length) griglia.appendChild(invito);
+      sistemaInvito();
       conteggio.textContent = visibili.length === 1 ? '1 pezzo' : visibili.length + ' pezzi';
       vuoto.hidden = visibili.length > 0;
 
