@@ -557,3 +557,46 @@ em { font-style: italic; }
   #su-misura .passo .ornamento { margin-block: 4px; }
   #su-misura .passo p { font-size: 12.5px; line-height: 1.5; }
 }
+
+/* Versione telefono */
+@media (max-width: 700px) {
+  .banda { font-size: 9px; letter-spacing: .08em; padding-inline: 8px; white-space: nowrap; }
+
+  /* Home: prima le foto, poi il testo */
+  .hero { gap: 20px; padding-block: 20px 36px; }
+  .hero__foto { order: -1; flex-basis: 100%; }
+  .hero__testo { flex-basis: 100%; text-align: center; }
+  .hero__testo .eyebrow { font-size: 9.5px; letter-spacing: .18em; }
+  .hero__lead { margin: 16px auto 24px; font-size: 14.5px; }
+  .hero__bottoni { gap: 10px; }
+
+  /* "Fatto a mano" su una riga sola */
+  .valori__griglia { flex-direction: row; justify-content: center; gap: 0; padding-inline: 8px; }
+  .valore { white-space: nowrap; }
+  .valore strong { margin: 0; font-size: 9px; letter-spacing: .12em; }
+  .valore span { display: none; }
+  .valore + .valore { display: flex; align-items: center; }
+  .valore + .valore::before { content: '✦'; margin-inline: 10px; font-size: 7px; color: var(--rosa); }
+
+  /* Chi sono: ritratto più contenuto */
+  #chi-sono { padding-top: 24px; }
+  #chi-sono .ritratto { max-width: 290px; }
+
+  /* Su misura: i tre passi si sfogliano di lato */
+  #su-misura .passi { display: flex; justify-content: flex-start; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--pad) * -1); padding: 4px var(--pad) 28px; scroll-padding-inline: var(--pad); }
+  #su-misura .passi::-webkit-scrollbar { display: none; }
+  #su-misura .passo { flex: 0 0 82%; scroll-snap-align: start; }
+}
+
+/* "Scrivimi" tra due fili (al posto della linea), ovunque */
+.fascia-misura::before { content: none; }
+.fascia-misura__cta { display: inline-flex; align-items: center; gap: 14px; padding: 0; border: 0; }
+.fascia-misura__cta::before, .fascia-misura__cta::after { content: ''; width: 64px; height: 12px; background: var(--rosa); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 34'%3E%3Cpath d='M2 20 C40 34 80 4 122 16 S190 30 214 14 c14-10 2-20-8-10 s6 26 34 20 s36-12 58-8' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 34'%3E%3Cpath d='M2 20 C40 34 80 4 122 16 S190 30 214 14 c14-10 2-20-8-10 s6 26 34 20 s36-12 58-8' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.fascia-misura__cta::after { transform: scaleX(-1); }
+.contatti__bottoni [hidden] { display: none; }
+
+/* Pulsanti chiari: rosa cipria pieno e bordo sottile */
+.btn--pieno { background: var(--cipria); border-color: var(--cipria); color: var(--espresso); }
+.btn--pieno:hover { background: #E6BFB6; border-color: #E6BFB6; color: var(--espresso); }
+.btn--bordo, .btn-header { border-color: #C9A79F; }
+.btn--bordo:hover, .btn-header:hover { background: var(--cipria); border-color: var(--cipria); color: var(--espresso); }
