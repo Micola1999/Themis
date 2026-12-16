@@ -75,9 +75,15 @@
         </div>
       </div>
       <div class="hero__foto">
-        <img class="hero__arco" src="assets/img/borse/catena-tortora.jpg" alt="Borsa all’uncinetto color tortora con catena dorata" width="512" height="640" fetchpriority="high">
-        <div class="hero__lato">
-          <img class="hero__tondo" src="assets/img/borse/frange-marrone.jpg" alt="Dettaglio della borsa con frange marrone" width="512" height="640">
+        <div class="hero__composizione">
+          <figure class="hero__grande">
+            <span class="hero__fondo" aria-hidden="true"></span>
+            <span class="hero__filo" aria-hidden="true"></span>
+            <img src="assets/img/borse/catena-tortora.jpg" alt="Borsa all’uncinetto color tortora con catena dorata" width="512" height="640" fetchpriority="high">
+          </figure>
+          <figure class="hero__tondino">
+            <img src="assets/img/borse/pochette-frange-bianca.jpg" alt="Khloe, pochette bianca intrecciata con frange" width="900" height="1125">
+          </figure>
           <p class="hero__citazione">“Mostly crochet,<br>sometimes knitting.”</p>
         </div>
       </div>
@@ -86,15 +92,12 @@
     <section class="valori" aria-label="Perché Themis">
       <div class="container valori__griglia">
         <div class="valore">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#94544C" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M5 9c4 1 10 1 14 0M4.5 14c5 1.5 10 1.5 15 0M9 4.5c-2 5-2 10 0 15"/></svg>
           <div><strong>Fatto a mano</strong><span>Ogni punto, uno alla volta</span></div>
         </div>
         <div class="valore">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#94544C" stroke-width="1.2" aria-hidden="true"><path d="M12 3l2.2 6.8H21l-5.5 4 2.1 6.7L12 16.4 6.4 20.5l2.1-6.7L3 9.8h6.8z"/></svg>
           <div><strong>Pezzi unici</strong><span>Piccole serie, mai uguali</span></div>
         </div>
         <div class="valore">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#94544C" stroke-width="1.2" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/></svg>
           <div><strong>Su ordinazione</strong><span>Scrivimi per info e disponibilità</span></div>
         </div>
       </div>
@@ -138,21 +141,21 @@
         <p class="muted" id="conteggio-costumi"></p>
       </div>
       <div class="griglia-borse griglia-costumi" id="griglia-costumi"></div>
-      <p class="costumi__invito">Vuoi il tuo costume su misura, nei colori che ami? <a class="link-sottolineato" href="su-misura.html#contatti">Scrivimi</a></p>
+      <a class="fascia-misura" href="su-misura.html#contatti">
+        <span class="fascia-misura__testo">Lo immagini diverso? Lo realizzo su misura, nei colori che ami.</span>
+        <span class="fascia-misura__cta">Scrivimi</span>
+      </a>
     </section>
 
 
 
-    <section class="container sezione seguimi" aria-labelledby="titolo-instagram">
-      <a class="seguimi__card" href="https://www.instagram.com/themis.creations/" target="_blank" rel="noopener">
+    <section class="container seguimi" aria-labelledby="titolo-instagram">
+      <a class="seguimi__link" href="https://www.instagram.com/themis.creations/" target="_blank" rel="noopener">
         <span class="seguimi__icona" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>
         </span>
-        <span class="eyebrow">Seguimi su Instagram</span>
-        <h2 class="seguimi__titolo" id="titolo-instagram">@themis.creations</h2>
-        <span class="ornamento" aria-hidden="true"></span>
-        <p class="seguimi__testo">Novità, dietro le quinte e pezzi appena finiti, direttamente dal mio laboratorio.</p>
-        <span class="seguimi__cta">Seguimi</span>
+        <h2 class="seguimi__nome" id="titolo-instagram">@themis.creations</h2>
+        <span class="seguimi__invito">Seguimi su Instagram</span>
       </a>
     </section>
 
