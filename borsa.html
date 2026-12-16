@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Themis · Borsa all’uncinetto fatta a mano</title>
+  <meta name="description" content="Borse all’uncinetto fatte a mano in Italia da Themis.">
+  <meta name="theme-color" content="#F7F2EC">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/img/logo/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/img/logo/favicon-512.png">
+  <link rel="apple-touch-icon" href="assets/img/logo/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;1,300&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/borse.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+
+  <header class="header">
+    <div class="container header__inner">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Apri menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+      <nav class="nav" aria-label="Principale">
+        <a href="index.html#collezione" aria-current="page">Collezione</a>
+        <a href="index.html#su-misura">Su misura</a>
+        <a href="index.html#chi-sono">Chi sono</a>
+      </nav>
+      <a class="logo" href="index.html" aria-label="Themis, torna alla home">
+        <img src="assets/img/logo/themis-wordmark.png" alt="Themis" width="544" height="126">
+      </a>
+      <div class="header__azioni">
+        <a class="icona-link" href="https://www.instagram.com/themis.creations/" aria-label="Themis su Instagram" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>
+        </a>
+        <a class="btn-header" href="index.html#contatti">Contatti</a>
+      </div>
+    </div>
+    <nav class="menu-mobile" id="menu-mobile" data-open="false" aria-label="Menu">
+      <a href="index.html#collezione">Collezione</a>
+      <a href="index.html#su-misura">Su misura</a>
+      <a href="index.html#chi-sono">Chi sono</a>
+      <a href="index.html#contatti">Contatti</a>
+    </nav>
+  </header>
+
+  <main id="contenuto">
+    <nav class="container briciole" aria-label="Percorso">
+      <ol>
+        <li><a href="index.html#collezione">Collezione</a></li>
+        <li><a id="briciola-tipo" href="index.html#collezione">Borse</a></li>
+        <li><span id="briciola-nome" aria-current="page"></span></li>
+      </ol>
+    </nav>
+
+    <div id="scheda">
+      <section class="container scheda" id="scheda-contenuto">
+        <div class="galleria">
+          <ul class="galleria__miniature" id="miniature" aria-label="Altre foto"></ul>
+          <img class="galleria__principale" id="foto-principale" src="" alt="" width="480" height="600">
+        </div>
+
+        <div class="scheda__info">
+          <p class="eyebrow" id="scheda-tipo"></p>
+          <h1 id="scheda-nome"></h1>
+          <p class="testo" id="scheda-descrizione" style="margin-bottom: 32px"></p>
+          <div class="scheda__tag" id="scheda-tag"></div>
+          <div class="scheda__bottoni">
+            <a class="btn btn--pieno" href="https://ig.me/m/themis.creations" target="_blank" rel="noopener">Chiedi info su Instagram</a>
+            <a class="btn btn--bordo" data-email href="#">Scrivimi una email</a>
+          </div>
+          <dl class="dettagli" id="scheda-dettagli"></dl>
+        </div>
+      </section>
+
+      <section class="container pagina-404" id="scheda-mancante" hidden>
+        <h1>Questa borsa non c’è (più)</h1>
+        <p>Forse è già partita per una nuova casa. Dai un’occhiata alle altre.</p>
+        <a class="btn btn--pieno" href="index.html#collezione">Torna alla collezione</a>
+      </section>
+    </div>
+
+    <section class="sezione sezione--sabbia correlate">
+      <div class="container">
+        <h2>Potrebbe piacerti anche</h2>
+        <div class="griglia-borse" id="correlate"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <img src="assets/img/logo/themis-logo.png" alt="Themis, crocheting and more" width="544" height="193" loading="lazy">
+    <nav aria-label="Footer">
+      <a href="index.html#collezione">Collezione</a>
+      <a href="index.html#su-misura">Su misura</a>
+      <a href="index.html#chi-sono">Chi sono</a>
+      <a href="https://www.instagram.com/themis.creations/" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+    <span>© <span data-anno>2026</span> Themis · Made in Italy</span>
+  </footer>
+</body>
+</html>
